@@ -8,3 +8,7 @@
 - Added Optionsmenue
 - Activity-Lifecycle
 - SignInActivity (bis Dekl. UI Variablen)
+
+# T3 (18.11.2026)
+- Activities fertig
+- PostActvitiy gemäß Script als Homework

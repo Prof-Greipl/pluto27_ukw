@@ -14,9 +14,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import de.hawlandshut.pluto27_ukw.test.Testdata;
 
 public class MainActivity extends AppCompatActivity {
     public static final String TAG = "xxx MainActivity";
+
+    CustomAdapter mAdapter;
+    RecyclerView mRecyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +36,16 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Manage the adapter with testdata
+        mAdapter = new CustomAdapter();
+
+        // Create Testdata and add it to the adapter
+        mAdapter.mPostList = Testdata.createPostList(100);
+        Log.d(TAG, "Size " + mAdapter.mPostList.size());
+        mRecyclerView = (RecyclerView) findViewById( R.id.recycler_view);
+        mRecyclerView.setLayoutManager( new LinearLayoutManager( this ));
+        mRecyclerView.setAdapter( mAdapter );
+
         Log.d(TAG, "onCreate");
         Toast.makeText(getApplicationContext(), "App started.", Toast.LENGTH_LONG).show();
     }
@@ -36,8 +53,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        Intent intent = new Intent(this, SignInActivity.class);
-        startActivity(intent);
+        //Intent intent = new Intent(this, CreateAccountActivity.class);
+        //startActivity(intent);
         Log.d(TAG, "onStart");
     }
 
