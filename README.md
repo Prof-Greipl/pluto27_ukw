@@ -12,3 +12,7 @@
 # T3 (18.11.2026)
 - Activities fertig
 - PostActvitiy gemäß Script als Homework
+
+# T4 (01.12.2026)
+- alle AuthFunktionen implementiert (in MainActivity)
+
