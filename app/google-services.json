@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "434436976710",
-    "project_id": "pluto27-prep",
-    "storage_bucket": "pluto27-prep.firebasestorage.app"
+    "project_number": "442901764261",
+    "project_id": "pluto27-ukw-adadc",
+    "storage_bucket": "pluto27-ukw-adadc.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:434436976710:android:8d45122fcab6b877c01a47",
+        "mobilesdk_app_id": "1:442901764261:android:c3d2bad766cb26c993154c",
         "android_client_info": {
           "package_name": "de.hawlandshut.pluto27_ukw"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBT7eJmD56LXMtszRlPwup6mr_7aTdsLF8"
+          "current_key": "AIzaSyA2s6QhgbjdUq-BiUPbmN5YE_FGB_EB4e0"
         }
       ],
       "services": {
