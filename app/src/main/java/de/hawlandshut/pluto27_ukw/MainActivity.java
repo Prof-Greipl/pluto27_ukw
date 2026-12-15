@@ -67,8 +67,10 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        //Intent intent = new Intent(this, CreateAccountActivity.class);
-        //startActivity(intent);
+        if (mAuth.getCurrentUser() == null) {
+            Intent intent = new Intent(this, SignInActivity.class);
+            startActivity(intent);
+        }
         Log.d(TAG, "onStart");
     }
 
@@ -124,6 +126,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                     });
         }
+
         if (item.getItemId() == R.id.menu_delete) {
             FirebaseUser user = mAuth.getCurrentUser();
             if ( user == null) {
@@ -144,7 +147,6 @@ public class MainActivity extends AppCompatActivity {
                 });
             }
         }
-
 
         if (item.getItemId() == R.id.menu_verification_mail){
             FirebaseUser user = mAuth.getCurrentUser();
@@ -167,7 +169,6 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-
         if (item.getItemId() == R.id.menu_password_reset_email){
             mAuth.sendPasswordResetEmail(TEST_MAIL)
                     .addOnCompleteListener(this, new OnCompleteListener<Void>() {
@@ -185,15 +186,14 @@ public class MainActivity extends AppCompatActivity {
 
         }
 
-
-
         if (item.getItemId() ==R.id.menu_sign_out){
             mAuth.signOut();
             Toast.makeText(getApplicationContext(), "Signed out.", Toast.LENGTH_LONG).show();
         }
 
         if (item.getItemId() == R.id.menu_manage_account) {
-            Toast.makeText(getApplicationContext(), "Manage Account", Toast.LENGTH_LONG).show();
+            Intent intent = new Intent(this, ManageAccountActivity.class);
+            startActivity(intent);
         }
 
         if (item.getItemId() == R.id.menu_help) {

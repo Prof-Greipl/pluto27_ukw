@@ -1,19 +1,29 @@
 package de.hawlandshut.pluto27_ukw;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class SignInActivity extends AppCompatActivity implements View.OnClickListener {
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
 
+public class SignInActivity extends AppCompatActivity implements View.OnClickListener {
+    public static final String TAG = "xxx SignInActivity";
+
+    FirebaseAuth mAuth;
     // 3a) Declare UT Variables
     private EditText signInEmailAddress;
     private EditText signInPassword;
@@ -42,6 +52,20 @@ public class SignInActivity extends AppCompatActivity implements View.OnClickLis
         signInSignInButton.setOnClickListener(this);
         signInResetPasswordButton.setOnClickListener(this);
         signInCreateAccountButton.setOnClickListener(this);
+
+        mAuth = FirebaseAuth.getInstance();
+
+        // TODO: Only for testing - remove later
+        signInEmailAddress.setText("fhgreipl@gmail.com");
+        signInPassword.setText("123456");
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (mAuth.getCurrentUser() != null) {
+            finish();
+        }
     }
 
     @Override
@@ -54,12 +78,9 @@ public class SignInActivity extends AppCompatActivity implements View.OnClickLis
             doResetPassword();
         }
         if (i==R.id.signInCreateAccountButton){
-            doCreateAccount();
+            Intent intent = new Intent(this, CreateAccountActivity.class);
+            startActivity(intent);
         }
-    }
-
-    private void doCreateAccount() {
-        Toast.makeText(getApplicationContext(), "Create Account", Toast.LENGTH_LONG).show();
     }
 
     private void doResetPassword() {
@@ -67,6 +88,24 @@ public class SignInActivity extends AppCompatActivity implements View.OnClickLis
     }
 
     private void doSignIn() {
-        Toast.makeText(getApplicationContext(), "Sign In", Toast.LENGTH_LONG).show();
+        String email;
+        String password;
+        email = signInEmailAddress.getText().toString();
+        password = signInPassword.getText().toString();
+
+        mAuth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        if (task.isSuccessful()) {
+                            Toast.makeText(getApplicationContext(), "User signed in.", Toast.LENGTH_LONG).show();
+                            finish();
+                        }
+                        else {
+                            Toast.makeText(getApplicationContext(), "User sign in failed.", Toast.LENGTH_LONG).show();
+                            Log.d(TAG, "signInWithEmail:failure", task.getException());
+                        }
+                    }
+                });
     }
 }

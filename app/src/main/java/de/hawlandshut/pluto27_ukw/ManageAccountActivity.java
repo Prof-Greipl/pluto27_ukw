@@ -1,6 +1,7 @@
 package de.hawlandshut.pluto27_ukw;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -8,13 +9,21 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 public class ManageAccountActivity extends AppCompatActivity implements View.OnClickListener {
     private static final String TAG = "xxx ManageAccountActivity";
+
+    FirebaseAuth mAuth;
 
     private TextView mTextViewEmail;
     private TextView mTextViewIsVerified;
@@ -46,13 +55,16 @@ public class ManageAccountActivity extends AppCompatActivity implements View.OnC
         mManageAccountButtonSignOut.setOnClickListener(this);
         mManageAccountButtonSendActivationMail.setOnClickListener(this);
         mManageAccountButtonDeleteAccount.setOnClickListener(this);
+
+        mAuth = FirebaseAuth.getInstance();
     }
 
     @Override
     public void onClick(View view) {
         int i = view.getId();
         if (i == R.id.manageAccountButtonSignOut) {
-            doSignOut();
+            mAuth.signOut();
+            finish();
         }
         if (i == R.id.manageAccountButtonSendActivationMail) {
             doSendActivationMail();
@@ -64,7 +76,25 @@ public class ManageAccountActivity extends AppCompatActivity implements View.OnC
     }
 
     private void doDeleteAccount() {
-        Toast.makeText(getApplicationContext(), "Delete Account", Toast.LENGTH_LONG).show();
+        FirebaseUser user = mAuth.getCurrentUser();
+        if ( user == null) {
+            Toast.makeText(getApplicationContext(), "User not logged in. Cannot delete  ", Toast.LENGTH_LONG).show();
+        }
+        else {
+            user.delete().addOnCompleteListener(this, new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull Task<Void> task) {
+                    if (task.isSuccessful() ){
+                        Toast.makeText(getApplicationContext(), "User deleted.", Toast.LENGTH_LONG).show();
+                        finish();
+                    }
+                    else {
+                        Toast.makeText(getApplicationContext(), "User deletion failed.", Toast.LENGTH_LONG).show();
+                        Log.d(TAG, "delete:failure", task.getException());
+                    }
+                }
+            });
+        }
     }
 
     private void doSendActivationMail() {
