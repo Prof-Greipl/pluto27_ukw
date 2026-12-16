@@ -2,6 +2,7 @@ package de.hawlandshut.pluto27_ukw;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -9,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -48,6 +50,9 @@ public class CreateAccountActivity extends AppCompatActivity implements View.OnC
 
         mAuth = FirebaseAuth.getInstance();
 
+        ActionBar actionBar = getSupportActionBar();
+        actionBar.setDisplayHomeAsUpEnabled(true);
+
         // TODO: Remove later - only for testing
         mCreateAccountEmail.setText("fhgreipl@gmail.com");
         mCreateAccountPassword.setText("123456");
@@ -60,6 +65,17 @@ public class CreateAccountActivity extends AppCompatActivity implements View.OnC
        if (i == R.id.createAccountButton) {
            doCreateAccount();
        }
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int i =  item.getItemId() ;
+        if (i == android.R.id.home){
+            finish();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 
     private void doCreateAccount() {

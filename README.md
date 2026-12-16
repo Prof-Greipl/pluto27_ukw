@@ -14,5 +14,9 @@
 - PostActvitiy gemäß Script als Homework
 
 # T4 (01.12.2026)
-- alle AuthFunktionen implementiert (in MainActivity)
+- alle Auth-Funktionen implementiert (in MainActivity)
 
+# T5 (15.02.2026)
+- Auth-Funktionen in Activities verteilt
+- Actvitiy-Flows eingerichtet (mit Activity Back Stackl (siehe Script 12.1) und Back-Pfeil (mit ActionBar)
+- PostActivity implementiert mit Schreiben  in FireStore

@@ -196,8 +196,9 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         }
 
-        if (item.getItemId() == R.id.menu_help) {
-            Toast.makeText(getApplicationContext(), "Help", Toast.LENGTH_LONG).show();
+        if (item.getItemId() == R.id.menu_post) {
+            Intent intent = new Intent(this, PostActivity.class);
+            startActivity(intent);
         }
         return super.onOptionsItemSelected(item);
     }
